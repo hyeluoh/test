@@ -23,8 +23,8 @@ export default function ServerTable({ servers, isLoading, onEdit, onDelete }: Se
   const filteredServers = servers.filter(server => {
     const matchesSearch = server.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
                          server.ip.toLowerCase().includes(searchTerm.toLowerCase());
-    const matchesStatus = !statusFilter || server.status === statusFilter;
-    const matchesCompany = !companyFilter || server.company?.name === companyFilter;
+    const matchesStatus = !statusFilter || statusFilter === "all" || server.status === statusFilter;
+    const matchesCompany = !companyFilter || companyFilter === "all" || server.company?.name === companyFilter;
     
     return matchesSearch && matchesStatus && matchesCompany;
   });
@@ -75,9 +75,9 @@ export default function ServerTable({ servers, isLoading, onEdit, onDelete }: Se
                 <SelectValue placeholder="所有公司" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="">所有公司</SelectItem>
+                <SelectItem value="all">所有公司</SelectItem>
                 {Array.from(new Set(servers.map(s => s.company?.name).filter(Boolean))).map(company => (
-                  <SelectItem key={company} value={company}>{company}</SelectItem>
+                  <SelectItem key={company} value={company!}>{company}</SelectItem>
                 ))}
               </SelectContent>
             </Select>
@@ -86,7 +86,7 @@ export default function ServerTable({ servers, isLoading, onEdit, onDelete }: Se
                 <SelectValue placeholder="所有状态" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="">所有状态</SelectItem>
+                <SelectItem value="all">所有状态</SelectItem>
                 <SelectItem value="running">运行中</SelectItem>
                 <SelectItem value="maintenance">维护中</SelectItem>
                 <SelectItem value="offline">离线</SelectItem>

@@ -45,6 +45,26 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // 获取所有机架
+  app.get("/api/racks", async (req, res) => {
+    try {
+      const racks = await storage.getAllRacks();
+      res.json(racks);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch racks" });
+    }
+  });
+
+  // 获取所有部门
+  app.get("/api/departments", async (req, res) => {
+    try {
+      const departments = await storage.getAllDepartments();
+      res.json(departments);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch departments" });
+    }
+  });
+
   // 获取所有服务器（包含关联信息）
   app.get("/api/servers", async (req, res) => {
     try {

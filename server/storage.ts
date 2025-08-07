@@ -93,7 +93,11 @@ export class MemStorage implements IStorage {
 
   async createCompany(insertCompany: InsertCompany): Promise<Company> {
     const id = randomUUID();
-    const company: Company = { ...insertCompany, id };
+    const company: Company = { 
+      ...insertCompany, 
+      id,
+      description: insertCompany.description ?? null 
+    };
     this.companies.set(id, company);
     return company;
   }
@@ -113,7 +117,11 @@ export class MemStorage implements IStorage {
 
   async createDepartment(insertDepartment: InsertDepartment): Promise<Department> {
     const id = randomUUID();
-    const department: Department = { ...insertDepartment, id };
+    const department: Department = { 
+      ...insertDepartment, 
+      id,
+      description: insertDepartment.description ?? null 
+    };
     this.departments.set(id, department);
     return department;
   }
@@ -129,7 +137,11 @@ export class MemStorage implements IStorage {
 
   async createIdc(insertIdc: InsertIdc): Promise<Idc> {
     const id = randomUUID();
-    const idc: Idc = { ...insertIdc, id };
+    const idc: Idc = { 
+      ...insertIdc, 
+      id,
+      address: insertIdc.address ?? null 
+    };
     this.idcs.set(id, idc);
     return idc;
   }
@@ -149,7 +161,12 @@ export class MemStorage implements IStorage {
 
   async createRack(insertRack: InsertRack): Promise<Rack> {
     const id = randomUUID();
-    const rack: Rack = { ...insertRack, id };
+    const rack: Rack = { 
+      ...insertRack, 
+      id,
+      description: insertRack.description ?? null,
+      capacity: insertRack.capacity ?? 42 
+    };
     this.racks.set(id, rack);
     return rack;
   }
@@ -165,7 +182,15 @@ export class MemStorage implements IStorage {
 
   async createServer(insertServer: InsertServer): Promise<Server> {
     const id = randomUUID();
-    const server: Server = { ...insertServer, id };
+    const server: Server = { 
+      ...insertServer, 
+      id,
+      cpu: insertServer.cpu ?? null,
+      memory: insertServer.memory ?? null,
+      storage: insertServer.storage ?? null,
+      notes: insertServer.notes ?? null,
+      status: insertServer.status ?? "running"
+    };
     this.servers.set(id, server);
     return server;
   }

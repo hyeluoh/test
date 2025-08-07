@@ -12,7 +12,7 @@ export default function Servers() {
   const [editingServer, setEditingServer] = useState<any>(null);
   const [deletingServer, setDeletingServer] = useState<any>(null);
 
-  const { data: servers = [], isLoading } = useQuery({
+  const { data: servers = [], isLoading } = useQuery<any[]>({
     queryKey: ["/api/servers"],
   });
 

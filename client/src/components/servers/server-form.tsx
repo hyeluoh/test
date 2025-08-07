@@ -50,20 +50,20 @@ export default function ServerForm({ server, onClose }: ServerFormProps) {
     },
   });
 
-  const { data: companies = [] } = useQuery({
+  const { data: companies = [] } = useQuery<any[]>({
     queryKey: ["/api/companies"],
   });
 
-  const { data: departments = [] } = useQuery({
+  const { data: departments = [] } = useQuery<any[]>({
     queryKey: ["/api/companies", selectedCompanyId, "departments"],
     enabled: !!selectedCompanyId,
   });
 
-  const { data: idcs = [] } = useQuery({
+  const { data: idcs = [] } = useQuery<any[]>({
     queryKey: ["/api/idcs"],
   });
 
-  const { data: racks = [] } = useQuery({
+  const { data: racks = [] } = useQuery<any[]>({
     queryKey: ["/api/idcs", selectedIdcId, "racks"],
     enabled: !!selectedIdcId,
   });

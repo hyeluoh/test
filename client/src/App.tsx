@@ -5,6 +5,10 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import Home from "@/pages/home";
 import Servers from "@/pages/servers";
+import Idcs from "@/pages/idcs";
+import Racks from "@/pages/racks";
+import Companies from "@/pages/companies";
+import Departments from "@/pages/departments";
 import NotFound from "@/pages/not-found";
 import Sidebar from "@/components/layout/sidebar";
 
@@ -16,6 +20,10 @@ function Router() {
         <Switch>
           <Route path="/" component={Home} />
           <Route path="/servers" component={Servers} />
+          <Route path="/idcs" component={Idcs} />
+          <Route path="/racks" component={Racks} />
+          <Route path="/companies" component={Companies} />
+          <Route path="/departments" component={Departments} />
           <Route component={NotFound} />
         </Switch>
       </div>
